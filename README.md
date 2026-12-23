@@ -1,49 +1,54 @@
 # Stellaris Log Viewer
 
-Visualizzatore grafico (PyQt6) per l'`error.log` di Stellaris, pensato per chi usa o sviluppa mod.
+Thank you very much if you want to contribute! Feel free to open issues and request changes: I will get back to you within 30 days, family permitting.
 
-*A PyQt6 viewer for Stellaris `error.log` files. The interface is in Italian.*
+A graphical (PyQt6) viewer for the Stellaris `error.log`, made for people who use or develop mods.
 
-## Funzionalità
-- Filtri per categoria, divisi in **Errori** e **Warning**, con conteggi.
-- Avviso quando un file non viene letto correttamente (`Expected format is "key={"`) o un componente è sconosciuto.
-- Colonna **Cascata**: causa probabile, errori vicini e conseguenze (nascondibili).
-- Ricerca testuale, dettaglio del messaggio, drag and drop, ricarica.
+## Features
+- Filters by category, split into **Errors** and **Warnings**, with counts.
+- A notice when a file is not parsed correctly (`Expected format is "key={"`) or a component is unknown.
+- **Cascade** column: probable cause, nearby errors and consequences (which can be hidden).
+- Text search, full message details, drag and drop, reload.
+- Italian and English interface: it follows the system language (English for any other language) and can be changed from the drop-down list.
+- Unhandled Python errors are written to `stellaris_log_viewer.log`, in the program folder.
 
-## Installazione
-Serve Python 3.9 o successivo.
+## Installation
+Python 3.9 or later is required.
 
 ```bash
-git clone <URL-del-repository>
+git clone <repository-URL>
 cd stellaris-log-viewer
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Uso
+## Usage
 ```bash
-python stellaris_log_viewer.py                      # poi "Apri…"
-python stellaris_log_viewer.py percorso/error.log
+python stellaris_log_viewer.py                      # then click "Open…"
+python stellaris_log_viewer.py path/to/error.log
 ```
 
-Posizione abituale del log:
+Keep `translations.json` in the same folder as the script.
 
-| Sistema | Percorso |
+Usual location of the game log:
+
+| System | Path |
 |---|---|
-| Windows | `Documenti\Paradox Interactive\Stellaris\logs\error.log` |
+| Windows | `Documents\Paradox Interactive\Stellaris\logs\error.log` |
 | Linux | `~/.local/share/Paradox Interactive/Stellaris/logs/error.log` |
 | macOS | `~/Documents/Paradox Interactive/Stellaris/logs/error.log` |
 
-## Limiti
-Il rilevamento della cascata è un'euristica: cerca le chiavi perse e gli errori entro 40 righe dalla rottura. Verifica sempre nel file indicato.
+## Limitations
+Cascade detection is a heuristic: it looks for lost keys and for errors within 40 lines of the break. Always check the file it points to.
 
-## Contribuire
-Segnalazioni e merge request sono benvenute. Per un errore classificato male, allega le righe del log (senza percorsi o dati personali).
+## Contributing
+Issues and merge requests are welcome. If an error is classified incorrectly, attach the log lines (without paths or personal data).
 
-Per aggiungere una categoria, inserisci una riga in `RULES`: vince la prima regola che corrisponde.
+- To add a category, add a line to `RULES` (the first matching rule wins) and a `cat_<id>` entry for each language in `translations.json`.
+- To add a language, add a new block to `translations.json` with the same keys as `en`.
 
-## Licenza
+## License
 [GPL-3.0-or-later](LICENSE).
 
-Progetto amatoriale non affiliato a Paradox Interactive. Stellaris è un marchio di Paradox Interactive AB.
+This is a hobby project, not affiliated with Paradox Interactive. Stellaris is a trademark of Paradox Interactive AB.
