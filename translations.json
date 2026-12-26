@@ -42,7 +42,10 @@
     "cat_ship_section": "Sezioni nave",
     "cat_csv_failed": "CSV non letto",
     "cat_unknown_inline": "inline_script sconosciuto",
-    "cat_other": "Altro"
+    "cat_other": "Altro",
+    "cat_not_found_starbase_buildable":"Non trovato costruzione per starbase",
+    "cat_dlc":"dlc",
+    "cat_Missing_localization_key":"Localizzazione mancante"
   },
   "en": {
     "language_name": "English",
@@ -87,6 +90,9 @@
     "cat_ship_section": "Ship sections",
     "cat_csv_failed": "CSV not loaded",
     "cat_unknown_inline": "Unknown inline_script",
-    "cat_other": "Other"
+    "cat_other": "Other",
+    "cat_not_found_starbase_buildable":"not_found_starbase_buildable",
+    "cat_dlc":"dlc",
+    "cat_Missing_localization_key":"Missing localization key"
   }
 }

@@ -109,7 +109,9 @@ def make_icon():
         icon.addPixmap(pix)
     return icon
 
-
+MACRORULES = [
+    (WARN, "dlc", r"^dlc\.cpp"),
+]
 # (gruppo, nome, regex). Vince la prima che corrisponde.
 RULES = [
     (ERR,  "broken_structure", r'Expected format is "key=\{"'),
@@ -120,6 +122,9 @@ RULES = [
     (WARN, "missing_locator", r"is missing (required )?locator"),
     (WARN, "already_exists", r"already exists"),
     (WARN, "missing_localization", r"Missing \w+ localization"),
+    (ERR,  "not_found_starbase_buildable", r"Failed to find starbase buildable"),
+    (ERR,  "Missing_localization_key", r"Missing localization key"),
+    
     (ERR,  "unexpected_token", r"Unexpected token"),
     (ERR,  "unknown_mtth", r"unknown command"),
     (ERR,  "invalid_tech", r"Invalid technology|invalid technology|deferred read key reference tech_"),
@@ -136,7 +141,14 @@ FILE = re.compile(r'((?:common|events|gfx|interface|map|mod)/[\w./-]+?\.\w+)')
 LINE = re.compile(r"(?:near line|line)\s*:?\s*(\d+)")
 NEAR = 40  # righe di distanza per considerare un errore vicino a una rottura
 
-
+def classify(src, text):
+    for group, name, rx in RULES:
+        if re.search(rx, text):
+            return group, name
+    for group, name, rx in MACRORULES:
+        if re.search(rx, src):
+            return group, name
+    return OTHER
 def parse(text):
     entries = []
     for raw in text.splitlines():
@@ -147,7 +159,7 @@ def parse(text):
             entries[-1]["text"] += "\n" + raw
     for e in entries:
         t = e["text"]
-        e["group"], e["cat"] = next(((g, n) for g, n, rx in RULES if re.search(rx, t)), OTHER)
+        e["group"], e["cat"] = classify(e["src"], t)
         f = FILE.search(t)
         lines = LINE.findall(t)
         e["file"] = f[1] if f else ""
